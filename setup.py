@@ -18,6 +18,7 @@ __pycache__/
 AGENTS.md
 eval.py
 setup.py
+get_standings.py
 kill_ahc.zsh
 problem.html
 rust-toolchain

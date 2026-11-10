@@ -7,6 +7,7 @@ AHC の評価実行とコミット判断を安全に進めるための skill。
 - `-s 0 49` 実行後の扱いを厳密に運用したいとき。
 
 ## MUST
+- `Ray`の制限により、`eval.py` はサンドボックスの外で実行する。
 - 標準コマンド:
   - 単独ビルド検証: `/Users/toastuz/Develop/.venv/bin/python3 eval.py -s <seed> -v`
   - 再現性確認: `/Users/toastuz/Develop/.venv/bin/python3 eval.py -s 0 49`
