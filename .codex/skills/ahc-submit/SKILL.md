@@ -32,6 +32,7 @@ AHC の提出作業を安全に一貫実行するための skill。
   - `Rank: ...`
 
 ## FORBIDDEN
+- AtCoder 以外（Kaggle 等）では使わない。Kaggle の提出は `kaggle-publish` の規定に従う。
 - `WA` / `TLE` を含む状態で提出しない。
 - 順位と提出結果を確認せずに commit しない。
 - `ahc-eval-git` の確認フローを飛ばして commit/破棄しない。

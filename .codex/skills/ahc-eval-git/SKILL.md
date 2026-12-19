@@ -7,6 +7,7 @@ AHC の評価実行とコミット判断を安全に進めるための skill。
 - `-s 0 49` 実行後の扱いを厳密に運用したいとき。
 
 ## MUST
+- Kaggle のリポジトリで AHC 流の `eval.py` を使う場合は、リポジトリの `AGENTS.md` のコマンド・seed 範囲・Python パスを優先し、以下の標準コマンドはその読み替えとして扱う。提出は行わない（`kaggle-cv-eval` に従う）。
 - `Ray`の制限により、`eval.py` はサンドボックスの外で実行する。
 - 標準コマンド:
   - 単独ビルド検証: `/Users/toastuz/Develop/.venv/bin/python3 eval.py -s <seed> -v`
