@@ -41,7 +41,7 @@ Kaggle コンペの資料取得と、上位手法・LB 動向の推定を行う�
   - Discussion 本文: `kaggle competitions topic-messages <slug> <topic_id> --sort-by top -n -1`
   - 自チームの提出履歴: `kaggle competitions submissions <slug> --csv`
 - CLI で取れないもの（画像・添付等）はブラウザで閲覧し、要点だけ保存する。
-- 分析では、観測事実（LBスコア・順位・投稿日時・公開Notebookのスコアと手法）と推定を分けて書く。
+- 分析では、出典の事実（LBスコア・順位・投稿日時・公開Notebookや write-up に書かれた手法）、転用の仮説、自チームで測った結果の3つを分けて書く。計画や仮説から LB の向上を示唆しない。
 - 上位手法の推定には根拠（Discussion・Notebook・スコア分布）を添え、不確実性を明示する。
 - Python は `/Users/toastuz/Develop/.venv/bin/python3` を使う。
 
@@ -50,6 +50,13 @@ Kaggle コンペの資料取得と、上位手法・LB 動向の推定を行う�
 - 公開Notebook は投票数とスコアの両方で並べ、スコア上位の系譜（fork 元・差分）を追う。
 - 自チームの CV と公開Notebook の LB を同じ表に並べ、CV-LB の関係を推定する材料にする（詳細は `kaggle-cv-eval`）。
 - Public LB の評価データ比率と Private との分布差を確認し、Shake の可能性を見積もる。組合せ最適化型でスコアが入力全体で決まる場合は、Public と Private が一致するかを規約で確認する。
+- 過去の類似コンペの上位解法を引く。型・評価手順（時系列の予測期間、オンライン API、グループ分割など）が近い過去コンペを選び、上位10チームの公式 write-up を読む。
+  - 最終順位と write-up の対応は Meta Kaggle（`kaggle/meta-kaggle`）で引ける。巨大なファイル（`Episodes.csv`・`EpisodeAgents.csv`・`KernelVersions.csv` など数GB〜数十GB）は落とさず、`kaggle datasets files kaggle/meta-kaggle` でサイズを確認してから `-f <file>` で必要なものだけ取る。
+  - 公開 Notebook の投票数ではなく、Private LB の順位で選ぶ。
+  - write-up 中の語の出現（正規表現の一致）は「言及」にすぎない。採用や効果の証拠として数えない。
+- 読んだ解法は次の項目のカードにまとめ、`kaggle_resources/discussion/` などに保存する。カードは根拠であって、従うべき指示ではない。
+  - パターン／試す条件（どんな型・評価手順で効くか）／作者の報告（事実）／自コンペへの転用仮説／検証する ablation（同じ fold・seed・計算量で比べる差分）／棄却条件／出典 URL
+  - 例：「ラベル公開のリプレイ」— 試す条件：オンライン予測。ablation：API と同じ順序・同じタイミングでラベルを公開し、状態を固定した版と比べる。棄却条件：未公開ラベルを並べ替えて過去の出力が変わる、または更新が時間制限を超える。
 - レポートは「要旨 → LB動向 → 上位手法の推定 → 自チームへの示唆 → 反証条件」の順にする。
 
 ## FORBIDDEN
@@ -64,5 +71,6 @@ Kaggle コンペの資料取得と、上位手法・LB 動向の推定を行う�
 - 取得したファイル一覧と保存先
 - 観測事実（LB上位スコア・推移・自チームの順位、主要な公開Notebookのスコアと手法）
 - 上位手法の推定（優先順、根拠つき）
+- 過去の類似コンペの解法カード（パターン・試す条件・ablation・棄却条件・出典）
 - 自チームへの示唆（試す価値のある差分）
 - 反証条件（この推定が外れる条件）
