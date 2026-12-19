@@ -85,3 +85,7 @@ Santa 系の組合せ最適化や対戦エージェントでは、CV ではな�
 - 判断材料（差がばらつきを超えるか、CV-LB 対応表での位置づけ）
 - 生成した予測ファイルと形式検証の結果
 - 次アクションの確認事項（commit or discard）
+
+## 出典
+- MUST の「予測時点を書き出す」「非公開の評価手順を再現する」「確認用区間を残す」「ベースライン」「採否ルールを先に書く」「不変条件のテスト」「独立な標本単位でのばらつき」と、SHOULD の「外し方の重なり」は、次の Notebook の考え方を日本語で要約・翻案したもの（原文の転載ではなく、本リポジトリ向けに変更している）。
+  - cosmorin「Gold Atlas: Can Public Exact Lab x Carbon」（Kaggle Notebook、Version 2、2026-12-20 閲覧）https://www.kaggle.com/code/cosmorin/gold-atlas-can-public-exact-lab-x-carbon 。Apache License 2.0（https://www.apache.org/licenses/LICENSE-2.0）で公開。

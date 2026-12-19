@@ -74,3 +74,7 @@ Kaggle コンペの資料取得と、上位手法・LB 動向の推定を行う�
 - 過去の類似コンペの解法カード（パターン・試す条件・ablation・棄却条件・出典）
 - 自チームへの示唆（試す価値のある差分）
 - 反証条件（この推定が外れる条件）
+
+## 出典
+- SHOULD の「過去の類似コンペの上位解法を引く」「解法カード」（カードの例を含む）と、MUST の「出典の事実・転用の仮説・自チームで測った結果を分ける」は、次の Notebook の考え方を日本語で要約・翻案したもの（原文の転載ではなく、本リポジトリ向けに変更している）。
+  - cosmorin「Gold Atlas: Can Public Exact Lab x Carbon」（Kaggle Notebook、Version 2、2026-12-20 閲覧）https://www.kaggle.com/code/cosmorin/gold-atlas-can-public-exact-lab-x-carbon 。Apache License 2.0（https://www.apache.org/licenses/LICENSE-2.0）で公開。
