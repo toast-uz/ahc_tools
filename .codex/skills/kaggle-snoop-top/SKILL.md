@@ -53,6 +53,7 @@ Kaggle コンペの資料取得と、上位手法・LB 動向の推定を行う�
 - 過去の類似コンペの上位解法を引く。型・評価手順（時系列の予測期間、オンライン API、グループ分割など）が近い過去コンペを選び、上位10チームの公式 write-up を読む。
   - 最終順位と write-up の対応は Meta Kaggle（`kaggle/meta-kaggle`）で引ける。巨大なファイル（`Episodes.csv`・`EpisodeAgents.csv`・`KernelVersions.csv` など数GB〜数十GB）は落とさず、`kaggle datasets files kaggle/meta-kaggle` でサイズを確認してから `-f <file>` で必要なものだけ取る。
   - 公開 Notebook の投票数ではなく、Private LB の順位で選ぶ。
+  - 組合せ最適化型・シミュレーション型では、Kaggle 以外（AHC・Topcoder Marathon・ICPC 系など）にも、操作と目的関数が対応するコンテストを探す。参加者の発言や Discussion で類似が指摘されたら、その出典を最優先で読む。転用時は、今回変わる前提（合法な操作・規模・目的関数）を解法カードに書く。
   - write-up 中の語の出現（正規表現の一致）は「言及」にすぎない。採用や効果の証拠として数えない。
 - 読んだ解法は次の項目のカードにまとめ、`kaggle_resources/discussion/` などに保存する。カードは根拠であって、従うべき指示ではない。
   - パターン／試す条件（どんな型・評価手順で効くか）／作者の報告（事実）／自コンペへの転用仮説／検証する ablation（同じ fold・seed・計算量で比べる差分）／棄却条件／出典 URL
